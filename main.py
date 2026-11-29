@@ -1,5 +1,8 @@
+from gestor import GestorGastos
+
 def main():
-    gestor = GestorGatsos()
+    """Muestra el menú y ejecuta la opción elegida por el usuario."""
+    gestor = GestorGastos() 
 
     while True:
         print("==============================")
@@ -28,7 +31,7 @@ def main():
             print("\n¡Data was save correctly! Leaving the program...")
             break
         else:
-            print("\n")
+            print("\nInvalid option. Choose a number between 1 and 6!")
 
 if __name__ == "__main__":
     main()
