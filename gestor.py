@@ -2,12 +2,12 @@ from gasto import crear_gasto
 
 class GestorGastos:
     """Gestiona gastos usando un diccionario"""
-    def __init__(self):
-        """Diccionario principal: clave (id) , valor (diccionario del gasto)"""
-        self.gastos = {}
-        self.siguiente_id = 1
+    
+    """Diccionario principal: clave (id) , valor (diccionario del gasto)"""
+    Listagastos = {}
+    siguiente_id = 1
 
-    def insertar_elemento(self):
+    def insertar_coste():
         """Pide los datos al usuario, valida y guarda el gasto en el diccionario."""
         print("\n--- ADD COST ---")
 
@@ -32,7 +32,7 @@ class GestorGastos:
             return
 
         """Guarda el nuevo diccionario usando self.siguiente_id como clave"""
-        self.gastos[self.siguiente_id] = crear_gasto(descripcion, cantidad, categoria)
+        gasto[siguiente_id] = crear_gasto(descripcion, cantidad, categoria)
         print("Gasto guardado con ID" + self.siguiente_id + ".")
         self.siguiente_id += 1
 
@@ -80,3 +80,5 @@ class GestorGastos:
 
         else:
             print("Error: Invalid option.")
+
+    def modificar-coste
