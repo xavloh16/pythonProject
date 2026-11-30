@@ -1,13 +1,13 @@
-from gasto import crear_gasto
+from gasto import gasto
 
 class GestorGastos:
     """Gestiona gastos usando un diccionario"""
     
     """Diccionario principal: clave (id) , valor (diccionario del gasto)"""
-    Listagastos = {}
-    siguiente_id = 1
+    gasto.ListaGastos = []
+    gasto.siguiente_id = 1
 
-    def insertar_coste():
+    def insertar_gasto():
         """Pide los datos al usuario, valida y guarda el gasto en el diccionario."""
         print("\n--- ADD COST ---")
 
@@ -32,11 +32,11 @@ class GestorGastos:
             return
 
         """Guarda el nuevo diccionario usando self.siguiente_id como clave"""
-        gasto[siguiente_id] = crear_gasto(descripcion, cantidad, categoria)
-        print("Gasto guardado con ID" + self.siguiente_id + ".")
-        self.siguiente_id += 1
+        gasto[siguiente_id] = gasto(descripcion, cantidad, categoria)
+        print("Gasto guardado con ID" + siguiente_id + ".")
+        siguiente_id += 1
 
-    def buscar_elemento(self):
+    def buscar_gasto(self):
         """Busca un gasto por ID o gastos por categoría."""
         print("\n--- SEARCH COST ---")
         print("1. Search by ID")
@@ -51,7 +51,7 @@ class GestorGastos:
                 return
 
             """Acceso directo por clave en el diccionario"""
-            if id_buscar in self.gastos:
+            if id_buscar in gasto.ListaGastos:
                 gasto = self.gastos[id_buscar]
                 print("ID: ", id_buscar)
                 print("Date: ", gasto["fecha"])
@@ -81,4 +81,50 @@ class GestorGastos:
         else:
             print("Error: Invalid option.")
 
-    def modificar-coste
+    def modificar_gasto():
+        """Modifica la cantidad o la categoria de un gasto existente."""
+        print("\n--- SEARCH COST ---")
+        try: 
+            id_mod = int(input("ID of the cost you want to modify: "))
+        except ValueError:
+            print("The ID should be an integer number.")
+            return
+
+        if id_mod not in gasto:
+            print("There is no costs with that ID.")
+            return
+
+        g = gasto.ListaGastos[id_mod]
+        print("ID:", id_mod)
+        print("Date:", g["fecha"])
+        print("Description:", g["descripcion"])
+        print("Category:", g["categoria"])
+        print("Quantity:", g["cantidad"], "€")
+        print("1. Change quantity")
+        print("2. Change category")
+        opcion = input("Choose an option (1-2): ").strip()
+
+        if opcion == "1":
+            try:
+                nueva_cantidad = float(input("New quantity of the cost (€): "))
+                if nueva_cantidad <= 0:
+                    print("Error: The cost should be more than zero or equal to it.")
+                    return
+                g["cantidad"] = nueva_cantidad
+                print("Updated quantity.")
+            except ValueError:
+                print("Error: You may enter a valid number.")
+
+        elif opcion == "2":
+            nueva_categoria = input("New category: ").strip()
+
+            if not nueva_categoria:
+                print("Error: The category could not be empty.")
+                return
+            g["categoria"] = nueva_categoria
+            print("Updated category.")
+        else:
+            print("Invalid option.")
+
+    
+        

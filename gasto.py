@@ -1,7 +1,7 @@
 from datetime import datetime
 
 """Representa un gasto individual realizado por el usuario."""   
-def crear_gasto(descripcion, cantidad, categoria, fecha:str=None):
+def gasto(descripcion, cantidad, categoria, fecha:str=None):
     
     return {
         "descripcion": descripcion,
