@@ -15,7 +15,7 @@ def main():
         print("5. Show all the costs")
         print("6. Exit")
 
-        option = input("Choose an option(1-6):")
+        opcion = input("Choose an option(1-6):")
 
         if opcion == "1":
             gestor.insertar_elemento()
