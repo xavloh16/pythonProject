@@ -15,20 +15,20 @@ def main():
         print("5. Show all the costs")
         print("6. Exit")
 
-        opcion = input("Choose an option(1-6):")
+        opcion = input("Choose an option(1-6): ")
 
         if opcion == "1":
-            gestor.insertar_elemento()
+            gestor.insertar_gasto()
         elif opcion == "2":
-            gestor.buscar_elemento()
+            gestor.buscar_gasto()
         elif opcion == "3":
-            gestor.modificar_elemento()
+            gestor.modificar_gasto()
         elif opcion == "4":
-            gestor.eliminar_elemento()
+            gestor.eliminar_gasto()
         elif opcion == "5":
-            gestor.mostrar_todos()
+            gestor.mostrar_gastos()
         elif opcion == "6":
-            print("\n¡Data was save correctly! Leaving the program...")
+            print("\n¡Data was saved correctly! Leaving the program...")
             break
         else:
             print("\nInvalid option. Choose a number between 1 and 6!")
